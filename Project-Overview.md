@@ -1,6 +1,6 @@
 
 # Overview
-As a highlevel overview, this project will get a GPS Fix and report it over MQTT at fixed intervals. For the purposes of this course and due to limitations of the hardware on hand,the project will utilize an Ethernet connection to report the GPS Data to the MQTT Broker (Eventually a WiFi connection or a cell modem could be used). The device will subscribe to an MQTT topic that can update the GPS report interval.
+As a highlevel overview, this project will get a GPS Fix and report it over MQTT at a fixed interval. For the purposes of this course and due to limitations of the hardware on hand,the project will utilize an Ethernet connection to report the GPS Data to the MQTT Broker (Eventually a WiFi connection or a cell modem could be used).
 
 ```mermaid
 graph TD;
@@ -8,7 +8,7 @@ graph TD;
     B --> C[Ethernet];
     C --> D[Host];
     D --> E[UBlox SARA-R520 Modem];
-    F --> B[Remote SSH Connection];
+    F[Remote SSH Connection] --> B;
 ```
 
 
@@ -28,7 +28,7 @@ This modem will be used for GPS data
 - Eclipse Mosquitto Client C Library
 
 # Previously Discussed Content
-The Project will use portions of aesdsocket and aesdchar.
+The Project will use portions of aesdsocket.
 
 # New Content
 - MQTT protocol
@@ -49,4 +49,4 @@ ApplicationX code will be hosted in in a repository at [My App Repo](https://git
 - Scrum Master: Dan
 
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+[Schedule](https://github.com/users/jsawicki5/projects/1/views/1)
