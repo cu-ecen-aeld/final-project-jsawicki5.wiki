@@ -8,7 +8,7 @@ graph TD;
     B --> C[Ethernet];
     C --> D[Host];
     D --> E[UBlox SARA-R520 Modem];
-    F[Remote SSH Connection] --> B;
+    B --> A;
 ```
 
 
