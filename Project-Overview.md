@@ -1,50 +1,52 @@
 
 # Overview
-TBD: Add your project overview, including goals and motivation.
-Include at least one block diagram showing all hardware components and interactions.
+As a highlevel overview, this project will get a GPS Fix and report it over MQTT at fixed intervals. For the purposes of this course and due to limitations of the hardware on hand,the project will utilize an Ethernet connection to report the GPS Data to the MQTT Broker (Eventually a WiFi connection or a cell modem could be used). The device will subscribe to an MQTT topic that can update the GPS report interval.
+
 ```mermaid
 graph TD;
-    A[Start] --> B[Step 1];
-    B --> C[Step 2];
-    C --> D[End];
+    A[MQTT Broker] --> B[Internet Gateway];
+    B --> C[Ethernet];
+    C --> D[Host];
+    D --> E[UBlox SARA-R520 Modem];
+    F --> B[Remote SSH Connection];
 ```
 
 
 # Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
+Buildroot will be used for this project
 
 # Hardware Platform
-TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
-
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+## Microchip SAMA5D27-SOM1-EK1
+This eval kit will be used as the host. 
+- [Hardware Information](https://developerhelp.microchip.com/xwiki/bin/view/software-tools/mcu-dev-boards/32-bit-kits/atsama5d27-som1-ek1/)
+- [Buildroot Information](https://www.linux4sam.org/bin/view/Linux4SAM/BuildRoot)
+## u-Blox SARA-R520M8S
+This modem will be used for GPS data
+- [Hardware Information](https://www.u-blox.com/en/product/sara-r5-series)
 
 # Open Source Projects Used
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+- Eclipse Mosquitto Client C Library
 
 # Previously Discussed Content
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+The Project will use portions of aesdsocket and aesdchar.
 
 # New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+- MQTT protocol
+- sending/recieving serial data to external hardware
+- parsing of AT commands
 
 # Shared Material
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+I plan to utilize a version of an AT command statemachine I have developed for work.
 
 # Source Code Organization
-TBD: Modify the content below:
+Buildroot or Yocto Repository will be hosted at [My Repo](https://github.com/cu-ecen-aeld/final-project-jsawicki5.git)
 
-Buildroot or Yocto Repository will be hosted at [TBD]
-
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
-
-# Group Overview
-TBD: Fill in this section for group projects, delete it for individual projects
+ApplicationX code will be hosted in in a repository at [My App Repo](https://github.com/jsawicki5/final-project-app.git)
 
 ## Team project members:
-
-TBD: list members.  List high level role in the project for each member
+- Project Owner: Myself
+- Development Team: Myself
+- Scrum Master: Dan
 
 # Schedule Page
 TBD: Include link to shared schedule wiki page below.
